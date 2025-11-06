@@ -2,9 +2,27 @@ import React, { useEffect, useState } from 'react';
 
 export default function Projects({ api }) {
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
-    api.listProjects().then(setItems);
+    setLoading(true);
+    setError(null);
+    api.listProjects()
+      .then((d) => {
+        setItems(d);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to load projects');
+        setLoading(false);
+      });
   }, []);
+
+  if (loading) return <p>Loading projects…</p>;
+  if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
+  if (items.length === 0) return <p>No projects available.</p>;
+
   return (
     <div>
       <h3>Projects</h3>

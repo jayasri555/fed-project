@@ -3,14 +3,25 @@ import React, { useEffect, useState } from 'react';
 export default function Lessons({ api }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
   useEffect(() => {
-    api.listLessons().then((d) => {
-      setItems(d);
-      setLoading(false);
-    });
+    setLoading(true);
+    setError(null);
+    api.listLessons()
+      .then((d) => {
+        setItems(d);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message || 'Failed to load lessons');
+        setLoading(false);
+      });
   }, []);
 
   if (loading) return <p>Loading lessons…</p>;
+  if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
+  if (items.length === 0) return <p>No lessons available.</p>;
 
   return (
     <div>

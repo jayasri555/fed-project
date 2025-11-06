@@ -30,11 +30,13 @@ import lessonsRouter from './routes/lessons.js';
 import projectsRouter from './routes/projects.js';
 import resourcesRouter from './routes/resources.js';
 import progressRouter from './routes/progress.js';
+import authRouter from './routes/auth.js';
 
 app.use('/api/lessons', lessonsRouter);
 app.use('/api/projects', projectsRouter);
 app.use('/api/resources', resourcesRouter);
 app.use('/api/progress', progressRouter);
+app.use('/api/auth', authRouter);
 
 // Ensure DB initialized before start
 async function start() {

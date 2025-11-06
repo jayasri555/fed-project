@@ -26,27 +26,27 @@ export function Nav({ route, setRoute, ctx }) {
       <Link id="projects">Projects</Link>
       <Link id="resources">Resources</Link>
       <Link id="progress">Progress</Link>
-      <Link id="admin">Admin</Link>
+      {ctx.role === 'admin' && <Link id="admin">Admin</Link>}
       <div style={{ marginLeft: 'auto', display: 'flex', gap: 8, alignItems: 'center' }}>
-        <label>
-          Name:
-          <input
-            style={{ marginLeft: 6 }}
-            value={ctx.userName}
-            onChange={(e) => ctx.setUserName(e.target.value)}
-          />
-        </label>
-        <label>
-          Role:
-          <select
-            style={{ marginLeft: 6 }}
-            value={ctx.role}
-            onChange={(e) => ctx.setRole(e.target.value)}
-          >
-            <option value="user">User</option>
-            <option value="admin">Admin</option>
-          </select>
-        </label>
+        <span style={{ color: '#666', fontSize: '14px' }}>
+          {ctx.userName} {ctx.role === 'admin' && <span style={{ color: '#2f855a' }}>(Admin)</span>}
+        </span>
+        <button
+          onClick={ctx.handleLogout}
+          style={{
+            padding: '6px 12px',
+            background: '#e53e3e',
+            color: 'white',
+            border: 'none',
+            borderRadius: 6,
+            cursor: 'pointer',
+            fontSize: '14px'
+          }}
+          onMouseEnter={(e) => e.currentTarget.style.background = '#c53030'}
+          onMouseLeave={(e) => e.currentTarget.style.background = '#e53e3e'}
+        >
+          Logout
+        </button>
       </div>
     </div>
   );
